@@ -86,9 +86,16 @@ No. | Test | Input | Expected Result | Actual Result | Pass/Fail |
 
 ### Save (Melissa Mourad)
 
+Currently three samples are registered: s1, s2 and s3
+Sample s1 is Completed, s2 is Processing and s3 is Received.
+
 No. | Test | Input | Expected Result | Actual Result | Pass/Fail |
 |-|-|-|-|-|-|
-| | | | | | |
+|41|Save registered samples |Choice: 8|Samples saved successfully|"Samples saved successfully"|Pass|
+|42|Check saved data| Open samples.json| All three samples are saved with their correct data| All three samples saved with their correct data|Pass|
+|43|Add a reading to s2 |Choice: 4, ID: s2, Reading: 100|Reading added|"Reading added successfully"|Pass|
+|44|Save again|Choice: 8 |Samples saved successfully |"Samples saved successfully"|Pass|
+|45|Check updated saved data |Open samples.json|s2 now has the reading 100|s2 has readings [100.0]|Pass|
 
 ### Load (Yasser Assi)
 

@@ -18,7 +18,9 @@
         "ID": "s2",
         "Type": "dust",
         "Status": "Processing",
-        "Readings": []
+        "Readings": [
+            100.0
+        ]
     },
     "s3": {
         "ID": "s3",

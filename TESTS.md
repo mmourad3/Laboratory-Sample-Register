@@ -28,17 +28,45 @@ No. | Test | Input | Expected Result | Actual Result | Pass/Fail |
 
 ## Feature 2: Readings and Statistics (Melissa Mourad)
 
+Currently s1 is in Processing status with no readings
+
 No. | Test | Input | Expected Result | Actual Result | Pass/Fail |
 |-|-|-|-|-|-|
-| | | | | | |
+|12|Non-numeric reading |Choice: 4, ID: s1, Reading: x |Invalid reading rejected |"Invalid reading. Must be numeric value"|Pass |
+|13|Add readings |Choice: 4 (twice), ID: s1, Readings: 5, 8|Readings added |"Reading added successfully" (twice)|Pass |
+|14|Complete sample with less than 3 readings |Choice: 2, ID: s1, Status: C |Status change rejected |"At least three readings are required"|Pass |
+|15|View statistics before completion |Choice: 5, ID: s1 |Cannot view statistics before completion |"Sample must be 'Completed' to get statistics"|Pass |
+|16|Add more readings |Choice: 4 (six times), ID: s1, Readings: 10, 15, 20, 25, 30, 35| Readings added |"Reading added successfully" (six times)|Pass |
+|17|Complete with at least 3 readings |Choice: 2, ID: s1, Status: C|Status changed to Completed |"Status successfully changed to 'Completed'"|Pass|
+|18|View statistics|Choice: 5, ID: s1 |Mean: 18.50, Min: 5, Max: 35|"Mean: 18.50, Min: 5.0, Max: 35.0"|Pass |
+|19|Add reading while Completed |Choice: 4, ID: s1, Reading: 40| Reading rejected |"Sample must be 'Processing' to add readings"|Pass|
+|20|Change status after completion |Choice: 2, ID: s1, Status: P |Status change rejected |"Invalid changing of status. Status order is R, P, C"|Pass|
+|21|Register another sample |Choice: 1, ID: s2, Type: dust|Sample registered with Received status|"Sample registered successfully"|Pass|
+|22|Add reading while Received |Choice: 4, ID: s2, Reading: 10|Reading rejected |"Sample must be 'Processing' to add readings"|Pass|
 
 ## Feature 3: Out-of-Range Readings (Melissa Mourad)
 
+The longest consecutive run from Feature 4 (Yasser Assi) is also tested here since both results are displayed when selecting choice 6
+
+Currently s1 has the readings 5, 8, 10, 15, 20, 25, 30, 35
+
+Sample s2 has no readings
+
 No. | Test | Input | Expected Result | Actual Result | Pass/Fail |
 |-|-|-|-|-|-|
-| | | | | | |
+|23|Some readings out of range |Choice: 6, ID: s1, Lower: 10, Upper: 20|Count: 5, Longest streak: 3|"Number of readings out of range: 5"<br>"Longest out of range readings streak: 3"|Pass|
+|24|All readings within range |Choice: 6, ID: s1, Lower:0, Upper:40 |Count: 0, Longest streak: 0|"Number of readings out of range: 0"<br>"Longest out of range readings streak: 0"|Pass|
+|25|All readings out of range|Choice: 6, ID: s1, Lower:40, Upper:50|Count: 8, Longest streak: 8|"Number of readings out of range: 8"<br>"Longest out of range readings streak: 8"|Pass|
+|26|Readings equal to the limits|Choice: 6, ID: s1, Lower:5, Upper:35|Count: 0, Longest streak: 0|"Number of readings out of range: 0"<br>"Longest out of range readings streak: 0"|Pass|
+|27|Equal lower and upper limits|Choice: 6, ID: s1, Lower:15, Upper:15|Count: 7, Longest streak: 4|"Number of readings out of range: 7"<br>"Longest out of range readings streak: 4"|Pass|
+|28|Lower limit greater than upper limit|Choice: 6, ID: s1, Lower:20, Upper:10|Invalid limits rejected|"Lower limit cannot be greater than upper limit"|Pass|
+|29|Non-numeric limit|Choice: 6, ID: s1, Lower:x|Invalid limit rejected|"Invalid limit values. Must be numeric values" |Pass|
+|30|Sample with no readings |Choice: 6, ID: s2|Sample has no readings|"Sample has no readings"|Pass|
+|31|Unknown sample ID |Choice: 6, ID: s12 |Sample not found|"Sample not found"|Pass|
 
 ## Feature 4: Longest Consecutive Run and Sample Filtering (Yasser Assi)
+
+The longest consecutive run was tested with Feature 3 since both use the same menu option
 
 No. | Test | Input | Expected Result | Actual Result | Pass/Fail |
 |-|-|-|-|-|-|
